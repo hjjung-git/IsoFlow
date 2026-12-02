@@ -1,0 +1,2 @@
+# 스크린샷 스크립트(scripts/make_screenshots.py)용 — 실행에는 필요 없다
+playwright>=1.40

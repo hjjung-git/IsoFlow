@@ -1,0 +1,364 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "summary": {
+  "ends": {
+   "hit": 220,
+   "total": 220,
+   "rate": 1.0
+  },
+  "tees": {
+   "hit": 20,
+   "total": 20,
+   "rate": 1.0
+  },
+  "components": {
+   "hit": 277,
+   "total": 280,
+   "rate": 0.989
+  },
+  "welds": {
+   "hit": 194,
+   "total": 194,
+   "rate": 1.0
+  },
+  "labels_read": {
+   "hit": 333,
+   "total": 334,
+   "rate": 0.997
+  },
+  "spool_order": {
+   "hit": 99,
+   "total": 100,
+   "rate": 0.99
+  },
+  "links": {
+   "hit": 80,
+   "total": 80,
+   "rate": 1.0
+  }
+ },
+ "assembly_max_error_px": 37.1,
+ "per_seed": {
+  "1": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    26,
+    27
+   ],
+   "welds": [
+    20,
+    20
+   ],
+   "labels_read": [
+    33,
+    34
+   ],
+   "spool_order": [
+    9,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 18.5
+  },
+  "2": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    28,
+    28
+   ],
+   "welds": [
+    19,
+    19
+   ],
+   "labels_read": [
+    33,
+    33
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 19.5
+  },
+  "3": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    27,
+    28
+   ],
+   "welds": [
+    20,
+    20
+   ],
+   "labels_read": [
+    34,
+    34
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 19.3
+  },
+  "4": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    26,
+    27
+   ],
+   "welds": [
+    20,
+    20
+   ],
+   "labels_read": [
+    34,
+    34
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 25.3
+  },
+  "5": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    30,
+    30
+   ],
+   "welds": [
+    18,
+    18
+   ],
+   "labels_read": [
+    32,
+    32
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 24.7
+  },
+  "6": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    27,
+    27
+   ],
+   "welds": [
+    20,
+    20
+   ],
+   "labels_read": [
+    34,
+    34
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 21.9
+  },
+  "7": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    27,
+    27
+   ],
+   "welds": [
+    18,
+    18
+   ],
+   "labels_read": [
+    32,
+    32
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 19.0
+  },
+  "8": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    30,
+    30
+   ],
+   "welds": [
+    20,
+    20
+   ],
+   "labels_read": [
+    34,
+    34
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 18.1
+  },
+  "9": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    29,
+    29
+   ],
+   "welds": [
+    19,
+    19
+   ],
+   "labels_read": [
+    33,
+    33
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 21.4
+  },
+  "10": {
+   "ends": [
+    22,
+    22
+   ],
+   "tees": [
+    2,
+    2
+   ],
+   "components": [
+    27,
+    27
+   ],
+   "welds": [
+    20,
+    20
+   ],
+   "labels_read": [
+    34,
+    34
+   ],
+   "spool_order": [
+    10,
+    10
+   ],
+   "links": [
+    8,
+    8
+   ],
+   "assembly_max_error_px": 37.1
+  }
+ }
+}

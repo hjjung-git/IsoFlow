@@ -1,0 +1,20 @@
+[project]
+name = "isoflow-prototype"
+version = "0.1.0"
+description = "합성 등각 배관도에서 스풀 순서·기록 대조·도면 연결망·3D 조립·질문하기를 보여 주는 공개 프로토타입"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "Pillow>=10.1", "Flask>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "playwright>=1.40"]
+
+[tool.setuptools.packages.find]
+include = ["isoflow*"]
+
+[tool.setuptools.package-data]
+"isoflow.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

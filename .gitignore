@@ -1,0 +1,8 @@
+workspace/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
