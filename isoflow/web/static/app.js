@@ -2,7 +2,31 @@
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const api = async (url, opt) => { const r = await fetch(url, opt); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
+/* 정적 사이트(python -m isoflow export)에서는 서버 대신 미리 만든 JSON 파일을 읽는다 */
+const STATIC_MODE = !!window.ISOFLOW_STATIC;
+const staticUrl = (url) => {
+  const u = new URL(url, "http://local");
+  const p = u.pathname.replace(/^\/api\//, "");
+  const m = p.match(/^drawings\/([^/]+)$/);
+  if (m) return `data/drawings/${m[1]}.json`;
+  if (p === "network/path") return `data/path/${u.searchParams.get("a")}__${u.searchParams.get("b")}.json`;
+  if (p === "scene") return `data/scene/${u.searchParams.get("system") || "_all"}.json`;
+  return `data/${p}.json`;
+};
+let STATIC_ANSWERS = null;
+const staticAsk = async (q) => {
+  STATIC_ANSWERS = STATIC_ANSWERS || (await (await fetch("data/ask.json")).json());
+  return STATIC_ANSWERS[q] || { answer: "웹 데모에서는 아래 예시 질문에만 답합니다. 자유 질문은 로컬 실행(python -m isoflow demo)에서 됩니다.",
+    citations: [], calls: [], ms: { total: 0, plan: 0, tools: 0, answer: 0 }, mode: "demo" };
+};
+const api = async (url, opt) => {
+  if (STATIC_MODE) {
+    if (url === "/api/ask") return staticAsk(JSON.parse(opt.body).question);
+    url = staticUrl(url);
+  }
+  const r = await fetch(url, opt); if (!r.ok) throw new Error(url + " " + r.status); return r.json();
+};
+const imageUrl = (id) => STATIC_MODE ? `data/img/${encodeURIComponent(id)}.png` : "/api/drawings/" + encodeURIComponent(id) + "/image";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SPOOL_COLORS = ["#0f6656", "#c2410c", "#2f5c9c", "#a16207", "#7c3aed", "#be123c", "#0e7490", "#4d7c0f"];
 const SYS_COLORS = { A: "#0f6656", B: "#2f5c9c", C: "#c2410c" };
@@ -47,7 +71,7 @@ async function openDrawing(id, spoolId) {
   S.curData = await api("/api/drawings/" + encodeURIComponent(id));
   const r = S.curData.result;
   $("#dtitle").textContent = id;
-  $("#dimg").setAttribute("href", "/api/drawings/" + encodeURIComponent(id) + "/image");
+  $("#dimg").setAttribute("href", imageUrl(id));
   $("#dimg").setAttribute("width", r.size[0]); $("#dimg").setAttribute("height", r.size[1]);
   S.fitAll = false;
   setDrawingView();
@@ -432,7 +456,7 @@ $("#qin").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shift
 /* ---------------- 시작 ---------------- */
 (async function init() {
   S.summary = await api("/api/summary");
-  $("#ai-mode").textContent = S.summary.ai_mode === "openai" ? "AI: OpenAI 호환" : "AI 데모 모드";
+  $("#ai-mode").textContent = STATIC_MODE ? "웹 데모 (정적)" : S.summary.ai_mode === "openai" ? "AI: OpenAI 호환" : "AI 데모 모드";
   S.drawings = await api("/api/drawings");
   S.records = await api("/api/records");
   S.net = await api("/api/network");

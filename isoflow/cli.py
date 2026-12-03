@@ -6,6 +6,7 @@
   eval      합성 정답과 비교한 정확도 출력
   ask       질문 하나에 답(예: python -m isoflow ask "DWG-A-0002 와 이어진 도면은?")
   serve     웹 화면만 실행
+  export    서버 없이 열리는 정적 웹 데모 만들기(GitHub Pages 등)
 """
 from __future__ import annotations
 
@@ -78,6 +79,16 @@ def cmd_serve(args):
     app.run(host="127.0.0.1", port=args.port, debug=False)
 
 
+def cmd_export(args):
+    from .web.export import export_site
+    ws = _ws(args)
+    if not ws.has_data():
+        cmd_generate(args)
+    if not ws.has_results():
+        cmd_process(args)
+    export_site(ws, args.out)
+
+
 def cmd_demo(args):
     ws = _ws(args)
     if not ws.has_data():
@@ -110,11 +121,15 @@ def main(argv=None):
     se.add_argument("--open", action="store_true")
     ev = sub.add_parser("eval")
     ev.add_argument("--json", action="store_true")
+    ex = sub.add_parser("export", help="서버 없이 열리는 정적 웹 데모 만들기")
+    ex.add_argument("--out", default="site", help="출력 폴더(기본 site)")
+    ex.add_argument("--seed", type=int, default=7)
+    ex.add_argument("--reader", choices=["local", "vlm"], default="local")
     ak = sub.add_parser("ask")
     ak.add_argument("question", nargs="+")
     args = p.parse_args(argv)
     {"generate": cmd_generate, "process": cmd_process, "eval": cmd_eval, "ask": cmd_ask,
-     "serve": cmd_serve, "demo": cmd_demo}[args.cmd](args)
+     "serve": cmd_serve, "demo": cmd_demo, "export": cmd_export}[args.cmd](args)
 
 
 if __name__ == "__main__":

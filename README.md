@@ -4,6 +4,8 @@
 
 **등각 배관도를 읽어 스풀 순서를 만들고, 목록과 대조하고, 도면을 3D로 잇는다.**
 
+🔗 **[웹 데모 바로 보기](https://hjjung-git.github.io/IsoFlow/demo/)** — 설치 없이 브라우저에서
+
 ![Python](https://img.shields.io/badge/Python%203.10+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
@@ -19,7 +21,7 @@
 
 ## 🖥️ 결과 화면
 
-설치 후 `python -m isoflow demo --open` 한 줄이면 아래 화면이 브라우저에 열립니다.
+[웹 데모](https://hjjung-git.github.io/IsoFlow/demo/)에서 바로 눌러 볼 수 있습니다. 질문하기는 웹 데모에서 예시 질문만, 로컬 실행에서는 자유 질문까지 됩니다.
 
 | ① 도면 처리 — 인식 결과 + 스풀 순서 | ② 기록 대조 — 도면 ↔ 관리 목록 |
 | :---: | :---: |
@@ -130,6 +132,7 @@ python -m isoflow demo --open                          # 생성 → 처리 → �
 | `python -m isoflow eval` | 정답과 비교한 정확도 |
 | `python -m isoflow ask "DWG-A-0002 와 이어진 도면은?"` | 명령줄 질문 |
 | `python -m isoflow serve --port 8000` | 웹 화면만 실행 |
+| `python -m isoflow export --out docs/demo` | 서버 없이 열리는 정적 웹 데모 만들기 (GitHub Pages) |
 | `pytest` | 자동 테스트 (외부 API 없이, 약 30초) |
 | `python scripts/eval_seeds.py 1 2 3` | 여러 시드 정확도 합산 |
 
