@@ -17,12 +17,17 @@
 
 <br>
 
-## 📌 한눈에
+## 🖥️ 결과 화면
 
-| 도면 처리 | 기록 대조 | 연결망 + 3D | 질문하기 |
-| :---: | :---: | :---: | :---: |
-| ![도면 처리](docs/images/01-drawing.png) | ![기록 대조](docs/images/02-records.png) | ![연결망](docs/images/03-network.png) | ![질문하기](docs/images/04-ask.png) |
-| 기호·배관·라벨 인식<br/>→ 스풀 순서 | 도면 글자 ↔ 관리 목록<br/>오기 보정 | 도면끼리 이어서<br/>계통 3D 조립 | 질문 한 줄 →<br/>근거 링크 달린 답 |
+설치 후 `python -m isoflow demo --open` 한 줄이면 아래 화면이 브라우저에 열립니다.
+
+| ① 도면 처리 — 인식 결과 + 스풀 순서 | ② 기록 대조 — 도면 ↔ 관리 목록 |
+| :---: | :---: |
+| <img src="docs/images/01-drawing.png" width="440"> | <img src="docs/images/02-records.png" width="440"> |
+| 스풀 색 · 흐름 화살표 · 시작 근거 표시 | 일치 · 번호 불일치(보정) · 목록에 없음 · 도면에 없음 |
+| **③ 연결망 + 계통 3D** | **④ 질문하기** |
+| <img src="docs/images/03-network.png" width="440"> | <img src="docs/images/04-ask.png" width="440"> |
+| 도면끼리 경로 찾기, 돌려 보는 3D 조립 | 질문 한 줄 → 근거 링크 달린 답 |
 
 <br>
 
